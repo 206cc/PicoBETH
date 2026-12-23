@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Pico 線譜穿線動畫 72・76・80 孔</title>
+<meta name="description" content="Step-by-step animation of the Pico Stringing Pattern for 72, 76 and 80-hole badminton rackets, switchable by tab. Marks the hole to thread next and lists hole numbers for every string, with play, step, speed and scrub controls and an adjustable base tension. Chinese and English. Also known as a badminton stringing diagram or stringing tutorial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141f);--ink:light-dark(#141a29,#eceff6);--mut:light-dark(#59627a,#a4aec6);
+--main:light-dark(#6d7585,#aab3c5);--short:light-dark(#7030a0,#c39bff);--long:light-dark(#d3202a,#ff6b66);
+--frame:light-dark(#a9adb5,#4b5468);--edge:light-dark(#3d434f,#8791a8);--dbl:light-dark(#ef7d00,#ffb02e);--next:light-dark(#0077e6,#4cc3ff);--on:light-dark(#fff,#0b1a33);--deep:#0b2a6b;--panel:light-dark(#0b2a6b,#1a2747);--pale:#d5def4;--hov:#dfe7fa}
+:root[data-holes="76"]{--deep:#0a5540;--panel:light-dark(#0a5540,#13382c);--pale:#d0ebdf;--hov:#dcf2e8}
+:root[data-holes="80"]{--deep:#a3145f;--panel:light-dark(#a3145f,#4d1332);--pale:#ffdcec;--hov:#ffe6f1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.num{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:100vh}
+.stage{position:sticky;top:0;align-self:start;padding:20px 16px;display:flex;flex-direction:column;max-width:900px;width:100%;margin-inline:auto}
+h1{font-size:clamp(24px,3.2vw,36px);line-height:1.15;margin:0}
+.sub{margin:4px 0 8px;color:var(--mut);font-size:15px}
+.key{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px}.key i{flex:none;width:18px;height:18px;border:4px solid var(--dbl);border-radius:50%}
+.types{display:flex;gap:4px;margin:12px 0 10px;padding:4px;border-radius:12px;background:light-dark(#eceff5,#1e2536)}
+.types button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--mut);font:700 18px/1.2 "Barlow Semi Condensed","Noto Sans TC",sans-serif;cursor:pointer}
+.types [aria-pressed=true]{background:var(--panel);color:#fff}.types button:focus-visible{outline:3px solid var(--next);outline-offset:1px}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px}.views .types{margin-inline:0}
+@media(max-width:900px){.views{grid-template-columns:minmax(0,1fr);gap:0}.views .types+.types{margin-top:0}}
+.key.fl{display:none}.key.fl svg{flex:none;width:34px;max-height:none;margin:0}.key.fl path{fill:var(--long)}
+:root[data-view=full] .key.nx,:root[data-view=full] :is(#phase,#play-box,#groups){display:none!important}:root[data-view=full] .key.fl{display:flex}:root[data-view=full] #v{overflow:visible}.hn{font-weight:600}:root[data-view=full] #gdouble circle{r:10px;stroke-width:6px!important}
+:root:not([data-view=full]) #list{display:none}:root[data-view=full] .now{min-height:0}
+#list{display:grid;gap:14px}#list h3{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--pale)}
+#list ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:5px}
+#list li{display:flex;align-items:center;gap:8px;background:#ffffff14;border-radius:7px;padding:4px 8px 4px 4px;font-size:16px;font-weight:600;white-space:nowrap}
+@media(max-width:420px){#list li{gap:5px;font-size:15px;padding-right:2px}}
+#list li b{flex:none;min-width:29px;padding:2px 6px;border-radius:5px;background:var(--c);color:#141a29;text-align:center}
+#play-box{display:block}
+svg{display:block;width:100%;max-height:calc(100vh - 261px);margin:0 auto}
+svg path,svg line{fill:none}
+.s{stroke-width:5;stroke-linecap:round}.s.on{stroke-width:9}
+.halo{stroke:var(--bg);stroke-width:12}.halo.on{stroke-width:16}
+text{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-weight:700;fill:var(--ink)}
+@media(max-width:660px){main{grid-template-columns:minmax(0,1fr);min-height:0}.stage{position:static;padding-bottom:8px}svg{max-height:none}}
+.key.nx i{border-color:var(--next)}.key.nx .f{margin-left:10px;border-width:3px;background:var(--next);box-shadow:inset 0 0 0 2px var(--bg)}
+</style>
+<main>
+<section class="stage">
+  <h1 data-t="title">Pico 線譜穿線動畫</h1>
+  <div class="views"><div class="types" id="modes" role="group" aria-label="檢視 View"><button data-m="play" data-t="mPlay"></button><button data-m="full" data-t="mFull"></button></div>
+  <div class="types" id="types" role="group" aria-label="孔數 Holes"><button data-h="72">72</button><button data-h="76">76</button><button data-h="80">80</button></div></div>
+  <p class="sub" data-t="sub">羽拍線譜，豎線 22 條、橫線 23 條，兩結</p>
+  <p class="key"><i></i><span data-t="dbl">雙線孔：可穿兩條線，左右成對，共 11 對</span></p>
+  <p class="key nx"><i></i><span data-t="nx1">要穿的孔</span><i class="f"></i><span data-t="nx2">已穿過</span></p>
+  <p class="key fl"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M2 2H30L42 13L30 24H2Z"/></svg><span data-t="fl"></span></p>
+  <button id="zopen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="zo"></span></button>
+  <svg id="v" viewBox="75 205 1330 1430" role="img" aria-label="Pico stringing pattern"></svg>
+</section>
+
+<style>
+.panel{background:var(--panel);color:#fff;padding:20px clamp(16px,2.4vw,36px) 28px;display:flex;flex-direction:column;gap:16px}
+.panel button{font:inherit;color:#fff;background:#ffffff1f;border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.panel button:hover{background:#ffffff38}
+.panel :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#stepno{margin-right:auto;font-size:20px;font-weight:700}
+#phase{font-weight:700;padding:3px 12px;border-radius:99px;color:#141a29}
+.now{min-height:136px}:lang(en) .now{min-height:190px}
+.now h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:0 0 8px}
+.now p{margin:0;max-width:34em}
+.ctl{display:flex;gap:6px}.panel .ctl button{padding:0 10px;white-space:nowrap}
+#play{background:#fff;color:var(--deep);font-weight:700;flex:1 1 72px}#play:hover{background:var(--hov)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#fff;cursor:pointer}
+</style>
+<section class="panel">
+  <div class="top"><span id="phase"></span><span id="stepno" class="num"></span><button id="lang">English</button></div>
+  <div class="now"><h2 id="name" class="num"></h2><p id="desc"></p></div>
+  <div id="play-box">
+    <input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="進度">
+    <div class="ctl">
+      <button id="prev" data-t="prev">上一步</button><button id="play">播放</button><button id="next" data-t="next">下一步</button>
+      <button id="speed" class="num" aria-label="速度">1×</button>
+    </div>
+  </div>
+
+<style>
+.grp h3{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--pale)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.panel .chips button{min-height:36px;min-width:36px;padding:0 6px;border-radius:6px;font-weight:600;font-size:16px}
+.panel .chips .done{background:var(--c);color:#141a29}
+.panel .chips .cur{background:#fff;color:var(--deep);box-shadow:0 0 0 3px var(--c)}
+.lb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff40;padding-top:14px}
+.lb output{font-size:26px;font-weight:700;min-width:76px;text-align:center}
+.lb label{margin-right:auto}
+#zopen{display:none;align-self:flex-start;align-items:center;gap:8px;min-height:44px;margin:0 0 8px;padding:0 16px;border:0;border-radius:10px;background:var(--panel);color:#fff;font:600 17px/1.2 "Barlow Semi Condensed","Noto Sans TC",sans-serif;cursor:pointer}
+#zopen svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+:root[data-view=full] #zopen{display:inline-flex}@media(min-width:1200px){#zopen{align-self:flex-end;margin-top:-52px}}@media(min-width:661px) and (max-width:1199.9px){:root[data-view=full] .stage #v{max-height:calc(100vh - 330px)}}:root[data-view=full] #v{cursor:zoom-in}
+#zoom{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
+#zoom[open]{display:flex;flex-direction:column}
+.zbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);color:#fff}.zbar b{margin-right:auto;font-size:20px;font-weight:700}
+.zbar button{min-width:48px;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:#ffffff26;color:#fff;font:600 18px/1 "Barlow Semi Condensed","Noto Sans TC",sans-serif;cursor:pointer}.zbar #zin,.zbar #zout{font-size:26px}.zbar button:disabled{opacity:.4;cursor:default}
+.zbar button:focus-visible,#zopen:focus-visible,#zbox:focus-visible{outline:3px solid var(--next);outline-offset:-3px}
+#zbox{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;display:flex;padding:36px 14px 20px;box-sizing:border-box;user-select:none;-webkit-user-select:none}
+:root[data-view=full] #zoom #v{flex:none;width:var(--w);height:calc(var(--w)*1430/1330);max-width:none;max-height:none;margin:auto;cursor:inherit}
+.types small{font-size:.78em;font-weight:600;opacity:.85;pointer-events:none}
+.types button{flex:1 1 auto;white-space:nowrap;padding-inline:6px}#lang{white-space:nowrap;flex:none}
+.ten{background:#ffffff14;border-radius:14px;padding:12px 14px 14px;display:grid;gap:12px}
+.ten .lb{border:0;padding:0}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px;color:var(--pale);line-height:1.35}
+.zones div{border-radius:10px;padding:8px 4px 9px;background:#ffffff14;text-align:center;white-space:nowrap}
+.zones span{display:block;font-size:16px;font-weight:600;color:#fff;margin-top:2px}
+.zones b{display:block;font-size:24px;line-height:1.2;color:#fff}
+.zones .now{min-height:0;background:#fff;color:var(--deep)}.zones .now span,.zones .now b{color:var(--deep)}
+.why{margin:0;font-size:14px;line-height:1.5;color:var(--pale)}.why b{display:block;font-size:17px;color:#fff}
+@media(max-width:380px){.zones{font-size:13px}.zones div{padding-inline:2px}.zones span{font-size:14px}.zones b{font-size:21px}}
+.foot{font-size:14px;color:var(--pale);margin:0}.foot a{color:#fff}
+</style>
+  <div id="groups" style="display:grid;gap:12px"></div>
+  <div id="list" class="num"></div>
+  <div class="ten">
+  <div class="lb"><label data-t="base">基準磅數</label><button id="minus" aria-label="−0.5">−</button><output id="base" class="num"></output><button id="plus" aria-label="+0.5">+</button></div>
+  <div class="zones num" id="zones"></div>
+  <p class="why" data-t="rnd"></p>
+  <p class="why"><b data-t="why1"></b><span data-t="why2"></span></p>
+  </div>
+  <p class="foot" data-t="num"></p>
+  <p class="foot"><span data-t="note"></span> <a href="https://github.com/206cc/PicoBETH/blob/main/docs/5.Pico_Stringing_Pattern.md">github.com/206cc/PicoBETH</a></p>
+</section>
+<dialog id="zoom"><div class="zbar"><b id="zname"></b><button id="zout">−</button><button id="zin">+</button><button id="zx" data-t="zx"></button></div><div id="zbox" tabindex="0"></div></dialog>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',svg=$('v');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang='zh',base=25,speed=1,t=0,playing=!calm,stopAt=null,cur='72',view='play',kept=0,was=!calm,dispose=()=>{};
+
+/* frame outline: left half from top centre to bottom centre */
+const CX=677;
+const F0=[[657,323],[617,326],[577,333],[537,342],[497,357],[457,376],[413,407],[368,455],[334,500],[303,545],[277,590],
+[258,633],[241,677],[226,722],[215,766],[206,811],[199,855],[194,900],[192,944],[194,989],[198,1033],[206,1078],[216,1123],[229,1167],[247,1212],
+[267,1256],[296,1300],[335,1345],[376,1390],[416,1417],[457,1442],[497,1463],[537,1478],[577,1489],[617,1494],[657,1496]];
+const xAt=y=>{let i=5;while(F0[i+1][1]<y)i++;const[a,b]=[F0[i],F0[i+1]];return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])};
+const at=ys=>ys.map(y=>[xAt(y),y]);
+/* one entry per hole count. holes: left side, A1 (top centre) down to B1 (bottom centre), as 0-based indexes.
+   topH / botH: hole of main i at each end. crossH: hole of cross k. C: number of crosses.
+   dt / db: mains whose top / bottom hole is a two-string hole. end: side of the last knot */
+const CFG={
+ 72:{C:23,holes:F0,topH:i=>i-1,botH:i=>i<11?36-i:24,crossH:k=>k+5,dt:[5,7,8,9,10,11],db:[6,8,9,10,11],bulge:[100,110,180,95],wide:[4,2],end:'L',
+  skip:{},skipE:{},
+  nz:'圖左為長邊，圖右為短邊。為方便示意，左右豎線同步播放，實際穿線時請左右交替張緊。Pico 線譜：',ne:'Long side is on the left, short side on the right. Both halves of the mains play at once for clarity; when stringing, tension left and right alternately. Pico pattern:'},
+ 76:{C:22,holes:[...F0.slice(0,6),...at([392,410,437,461,486,511,533,578,624,670,719,768,817,867,916,965,1015,1064,1113,1163]),...F0.slice(24)],
+  topH:i=>i<7?i-1:2*i-7,botH:i=>i<11?38-i:26,crossH:k=>k<4?2*k+4:k+8,dt:[5,10,11],db:[6,8,9,10,11],bulge:[100,110,180,95],wide:[],end:'R',
+  skip:{7:'頂部跳過 A7。',8:'頂部跳過 A9。',9:'頂部跳過 A11。'},skipE:{7:' Skip A7 at the top.',8:' Skip A9 at the top.',9:' Skip A11 at the top.'},
+  nz:'孔位依 Yonex 76 孔 A7 線譜（最上方橫線在 A7，另有 A8 的配置）。穿線順序、線夾暫留和加磅比照 Pico 72 孔。左右豎線同步播放只是示意，實際請左右交替張緊。Pico 線譜：',ne:'Hole positions follow the Yonex 76-hole A7 chart (top cross at A7; an A8 layout also exists). Order, clamping and tension follow the 72-hole Pico pattern. Both sides play together for clarity; when stringing, tension left and right alternately. Pico pattern:'},
+ 80:{C:21,holes:[...F0.slice(0,7),...at([428,452,478,505,526,571,616,659,706,751,796,840,885,930,975,1020,1063,1109,1154,1201,1248,1277,1304,1335,1358,1387]),...F0.slice(29)],
+  topH:i=>i<8?i-1:2*i-8,botH:i=>i<9?40-i:48-2*i,crossH:k=>k<4?2*k+5:k<20?k+8:2*k-11,dt:[5,10,11],db:[6,11],bulge:[95,115,185,110],wide:[],end:'L',
+  skip:{8:'頂部跳過 A8。',9:'頂部跳過 A10，底部跳過 B9。'},skipE:{8:' Skip A8 at the top.',9:' Skip A10 at the top and B9 at the bottom.'},
+  nz:'孔位依 Yonex 80 孔線譜（球拍型號 AXNT，ASTROX NEXTAGE），底部孔距參考實拍照片，下方橫線的順序為推算。線夾暫留和加磅比照 Pico 72 孔。左右豎線同步播放只是示意，實際請左右交替張緊。Pico 線譜：',ne:'Hole positions follow the Yonex 80-hole chart (racket code AXNT, ASTROX NEXTAGE), with the lower hole spacing taken from photos of the frame. The order of the lower crosses is derived. Clamping and tension follow the 72-hole Pico pattern. Both sides play together for clarity; when stringing, tension left and right alternately. Pico pattern:'}};
+
+function setup(id){
+dispose();svg.replaceChildren();cur=id;document.documentElement.dataset.holes=id;
+for(const b of $('types').children)b.setAttribute('aria-pressed',b.dataset.h==id);
+const{C,holes:HL,topH,botH,crossH,...K}=CFG[id],N=HL.length,LF=C-3;
+
+const H={L:HL,R:HL.map(([x,y])=>[2*CX-x,y])};
+const ring=[...F0,...F0.map(([x,y])=>[2*CX-x,y]).reverse()];
+const TAG={76:'A7',80:'AXNT'};
+const hole=i=>i<N/2?'A'+(i+1):'B'+(N-i);
+const nrm=(s,i)=>{const a=H[s][Math.max(0,i-1)],b=H[s][Math.min(N-1,i+1)];let x=b[1]-a[1],y=a[0]-b[0];const l=Math.hypot(x,y);x/=l;y/=l;
+  const p=H[s][i];return (p[0]-CX)*x+(p[1]-930)*y<0?[-x,-y]:[x,y]};
+const add=(p,n,b)=>[p[0]+n[0]*b,p[1]+n[1]*b];
+const loopD=(s,i,s2,j,b)=>{const A=H[s][i],B=H[s2][j];return `M${A}C${add(A,nrm(s,i),b)} ${add(B,nrm(s2,j),b)} ${B}`};
+const lineD=(A,B)=>`M${A}L${B}`;
+const closed=P=>{let d=`M${P[0]}`;const n=P.length;for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];
+  d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c}`}return d+'Z'};
+
+/* ---- drawing helpers ---- */
+const el=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.append(e);return e};
+const G=n=>el('g',{id:'g'+n},svg);
+const gF=G('frame'),gM=G('mains'),gC=G('cross'),gP=G('patch'),gL=G('loops'),gD=G('double'),gK=G('knots'),gZ=G('zones'),gH=G('marks'),gT=G('tips'),gN=G('tags');
+const O=closed(ring);
+el('path',{d:'M653 1520V1640M701 1520V1640',style:'stroke:var(--edge);stroke-width:4'},gF);
+el('rect',{x:654,y:1500,width:46,height:140,style:'fill:var(--frame)'},gF);
+el('path',{d:O,style:'stroke:var(--edge);stroke-width:72'},gF);
+el('path',{d:O,style:'stroke:var(--frame);stroke-width:65'},gF);
+el('path',{d:O,style:'fill:var(--bg);stroke:var(--edge);stroke-width:3'},gF);
+for(const s of 'LR')for(const p of H[s])el('circle',{cx:p[0],cy:p[1],r:5,style:'fill:var(--edge)'},gF);
+
+/* two-string holes come in mirrored pairs: shared by a main and a cross, or used for a knot */
+const dbl=[...'LR'].flatMap(s=>K.dt.map(i=>[s,topH(i)]).concat(K.db.map(i=>[s,botH(i)])));
+for(const[s,i]of dbl)el('circle',{cx:H[s][i][0],cy:H[s][i][1],r:14,style:'fill:var(--bg);stroke:var(--dbl);stroke-width:8'},gD);
+
+/* over/under weave: main passes on top at alternate crossings */
+const patch={};
+for(let k=1;k<=C;k++){let hal='',mn='';const y=HL[crossH(k)][1],xl=HL[crossH(k)][0];
+  for(const s of 'LR')for(let i=1;i<=11;i++){const a=H[s][topH(i)],b=H[s][botH(i)];if(y<=a[1]+2||y>=b[1]-2)continue;
+    const X=v=>a[0]+(b[0]-a[0])*(v-a[1])/(b[1]-a[1]),x=X(y);if(x<=xl+4||x>=2*CX-xl-4)continue;
+    const col=s=='L'?12-i:11+i;if((col+k)%2)continue;
+    hal+=`M${X(y-9)} ${y-9}L${X(y+9)} ${y+9}`;mn+=`M${X(y-12)} ${y-12}L${X(y+12)} ${y+12}`}
+  const g=patch[k]=el('g',{},gP);
+  el('path',{d:hal,style:'stroke:var(--bg);stroke-width:11'},g);
+  el('path',{d:mn,style:'stroke:var(--main);stroke-width:5'},g)}
+
+/* ---- strings ---- */
+const mk=(d,col,layer,halo)=>{const h=halo&&el('path',{d,class:'halo'},layer),p=el('path',{d,class:'s',style:`stroke:var(--${col})`},layer);
+  return{p,h,len:p.getTotalLength()}};
+const mainS=(s,i,down)=>{const a=H[s][topH(i)],b=H[s][botH(i)];return mk(down?lineD(a,b):lineD(b,a),'main',gM)};
+const crossS=(k,ltr,c)=>{const a=H.L[crossH(k)],b=H.R[crossH(k)];return mk(ltr?lineD(a,b):lineD(b,a),c,gC,true)};
+const loop=(s,i,s2,j,b,c)=>mk(loopD(s,i,s2,j,b),c,gL);
+const pct=k=>k<=5?0:k<=C-5?5:10;
+
+const steps=[];
+/* st: {ph, chip, tracks:[[seg...]...], pulls:[[side,hole]...], lbP, row, draw, pull} */
+{ const half=s=>{const A=H[s][0];return mk(`M${CX} 252Q${A[0]+(s=='L'?-2:2)} 252 ${A}`,'main',gL)};
+  steps.push({ph:'m',chip:1,down:true,tracks:['L','R'].map(s=>[half(s),mainS(s,1,true)]),ex:['L','R'].map(s=>[s,botH(1)]),pc:0,row:900,draw:1.7,pull:.9});
+  for(let i=2;i<=9;i++){const down=i%2==1,h=down?topH:botH,e=down?botH:topH;
+    steps.push({ph:'m',chip:i,down,tracks:['L','R'].map(s=>[loop(s,h(i-1),s,h(i),95,'main'),mainS(s,i,down)]),ex:['L','R'].map(s=>[s,e(i)]),pc:0,row:900,draw:i==9?1.5:1.1,pull:.7})}
+  steps.push({ph:'m',chip:11,tracks:['L','R'].map(s=>[loop(s,botH(9),s,botH(11),185,'main'),mainS(s,11,false)]),draw:2.2,pull:0});
+  steps.push({ph:'m',chip:10,tracks:['L','R'].map(s=>[loop(s,topH(11),s,topH(10),105,'main'),mainS(s,10,true)]),ex:['L','R'].map(s=>[s,botH(10)]),both:true,pc:0,row:900,draw:1.8,pull:2});
+  const sh=[[C-1,false,['R',botH(10)],K.bulge[0]],[C-2,true,['L',crossH(C-1)],K.bulge[1]],[C,false,['R',crossH(C-2)],K.bulge[2]]];
+  for(const[k,ltr,f,b]of sh){const s=f[0];steps.push({ph:'s',chip:k,ltr,from:f[1],tracks:[[loop(s,f[1],s,crossH(k),b,'short'),crossS(k,ltr,'short')]],ex:[[ltr?'R':'L',crossH(k)]],pc:10,row:HL[crossH(k)][1],draw:2,pull:k==C?2.4:1.2})}
+  for(let k=LF;k>=1;k--){const ltr=(LF-k)%2==0,from=k==LF?botH(10):crossH(k+1),s=ltr?'L':'R';
+    steps.push({ph:'l',chip:k,ltr,from,tracks:[[loop(s,from,s,crossH(k),K.wide.includes(k)?155:k==LF?K.bulge[3]:95,'long'),crossS(k,ltr,'long')]],ex:[[ltr?'R':'L',crossH(k)]],pc:pct(k),row:HL[crossH(k)][1],draw:k==LF?3:k>C-6?1.6:1,pull:k==LF?2.7:k==LF-1?1.6:k>C-6?.9:.5});
+    if(k==LF)steps.push({ph:'s',grp:'l',chip:'knot',tracks:[[loop('L',crossH(C),'L',botH(6),125,'short')]],knot:HL[botH(6)],draw:1.4,pull:2.3});}
+  steps.push({ph:'l',chip:'knot',tracks:[[loop(K.end,crossH(1),K.end,topH(5),125,'long')]],knot:H[K.end][topH(5)],draw:1.4,pull:1.2});
+}
+/* lead: time at the start of a step for taking up the spare string, before anything is threaded */
+for(const s of steps){s.lead=s.ph=='s'&&s.chip=='knot'?2.6:s.ph=='l'&&s.chip==LF?.9:s.ph=='l'&&s.chip==LF-1?1:0;s.draw+=s.lead}
+const thr=s=>ease(Math.min(1,Math.max(0,(t-s.t0-s.lead)/(s.draw-s.lead)))),take=s=>ease(Math.min(1,(t-s.t0)/(s.lead*.85)));
+let T=0;for(const s of steps){if(s.ph!='m')s.pt=patch[s.chip];s.t0=T;T+=s.draw+s.pull;s.t1=T;
+  for(const tr of s.tracks){const w=tr.map(g=>g.len),W=w.reduce((a,b)=>a+b,0);let a=0;tr.forEach((g,i)=>{g.a=a/W;a+=w[i];g.b=a/W})}
+  if(s.knot){const low=s.ph=='s',c=low?'short':'long',v=low?1:-1,[x,y]=s.knot;
+    /* small knot just inside the hole: two short wraps and a tail */
+    s.k=el('g',{transform:`translate(${x} ${y}) scale(1 ${v})`},gK);
+    el('path',{d:'M-8 -20L-23 -11',style:`stroke:var(--${c});stroke-width:6;stroke-linecap:round`},s.k);
+    el('rect',{x:-15,y:-43,width:30,height:29,rx:10,style:`fill:var(--${c})`},s.k);
+    el('path',{d:'M-15 -21L15 -27M-15 -31L15 -37',style:'stroke:var(--bg);stroke-width:2.5'},s.k)}}
+$('seek').max=T;
+
+/* ---- zone brackets and side labels ---- */
+const zy=k=>HL[crossH(k)][1];
+/* ---- full pattern: one pointed tag per string, number inside, point = threading direction ---- */
+const gG=G('guide'),gBand=el('g',{},svg),gz=[];svg.insertBefore(gBand,gD);
+{ const tag=(x,y,deg,n,col,w,h)=>{const g=el('g',{transform:`translate(${x} ${y})`},gG);
+    el('path',{d:`M${-w/2} ${-h/2}H${w/2-10}L${w/2+9} 0L${w/2-10} ${h/2}H${-w/2}Z`,transform:`rotate(${deg})`,style:`fill:var(--${col});stroke:var(--bg);stroke-width:4;paint-order:stroke;stroke-linejoin:round`},g);
+    const t=el('text',{x:deg?0:-3,y:deg==90?-4:deg==-90?4:0,'font-size':deg%180?25:29,'text-anchor':'middle','dominant-baseline':'central',style:'fill:var(--bg)'},g);if(deg==180)t.setAttribute('x',3);t.textContent=n};
+  /* mains in one row, halfway between two crosses; 10 and 11 step aside to where that side has no cross tag */
+  let m=1;for(let k=1;k<C-3;k++)if(Math.abs(HL[crossH(k)][1]-908)<Math.abs(HL[crossH(m)][1]-908))m=k;
+  const rowY=k=>HL[crossH(k)][1],mid=(rowY(m)+rowY(m+1))/2,ltr=k=>steps.find(s=>s.ph!='m'&&s.chip==k).ltr;
+  for(const s of steps){if(s.chip=='knot')continue;
+    if(s.ph=='m')for(const d of 'LR'){const a=H[d][topH(s.chip)],b=H[d][botH(s.chip)],y=s.chip<10?mid:rowY(ltr(m)==(d=='L')?m+1:m),x=a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]);tag(x,y,s.down||s.chip==10?90:-90,s.chip,'main',44,31)}
+    else{const a=H[s.ltr?'L':'R'][crossH(s.chip)];tag(a[0]+(s.ltr?46:-46),a[1],s.ltr?0:180,s.chip,s.ph=='s'?'short':'long',44,34)}}
+  /* the band covers the strings where they run through the frame, so the numbers stay clear */
+  const cp=el('clipPath',{id:'outside'},gBand);el('path',{d:'M0 0H1500V1800H0Z'+O,'clip-rule':'evenodd'},cp);
+  const band=el('g',{'clip-path':'url(#outside)'},gBand);
+  el('path',{d:O,style:'stroke:var(--edge);stroke-width:112'},band);el('path',{d:O,style:'stroke:var(--frame);stroke-width:106'},band);
+  for(const d of 'LR')H[d].forEach((p,i)=>{const v=nrm(d,i),two=dbl.some(([a,b])=>a==d&&b==i),q=two?32.5:28.5,n=hole(i);
+    /* fixed width, so a wider fallback font cannot run over the edge of the frame */
+    el('text',{x:p[0]+v[0]*q,y:p[1]+v[1]*q,'font-size':21,'text-anchor':'middle','dominant-baseline':'central',textLength:n.length>2?29:20,lengthAdjust:'spacingAndGlyphs',class:'hn'},gG).textContent=n});
+  const note=(x,y,an,id)=>{const e=el('text',{x,y,'text-anchor':an,'data-g':id,style:'paint-order:stroke;stroke:var(--bg);stroke-width:12;stroke-linejoin:round'},gG);gz.push(e);return e};
+  const kb=HL[botH(6)],kt=H[K.end][topH(5)],o=K.end=='L'?-1:1;
+  note(kb[0]-52,kb[1]+112,'end','ks');note(CX+o*84,244,o<0?'end':'start','kl');note(CX,244,'middle','st')}
+const zs=[[1,5,0],[6,C-5,5],[C-4,C,10]].map(([a,b,p])=>{const g=el('g',{},gZ);
+  el('path',{d:`M1232 ${zy(a)-8}H1250V${zy(b)+8}H1232`,style:'stroke:var(--mut);stroke-width:4'},g);
+  const x=el('text',{x:1262,y:(zy(a)+zy(b))/2,'dominant-baseline':'central'},g);x.textContent=`+${p}%`;return{g,p,x}});
+const lab=[el('text',{x:85,y:300},gZ),el('text',{x:1270,y:300,'text-anchor':'end'},gZ)];
+
+/* hole count, large, beside the shaft */
+const holes=el('text',{x:1395,y:1618,'text-anchor':'end','font-size':128,style:'fill:light-dark(var(--deep),#fff)'},gZ);
+
+/* clamp outside the frame on the end of the lowest cross, with the spare string hanging from it */
+const clamp=el('g',{},gK),cH=H.L[crossH(C)],cN=nrm('L',crossH(C)),cA=add(cH,cN,57),cB=add(cH,cN,92);
+const tail=el('path',{d:`M${cH}L${cB}C${add(cH,cN,122)} 322 1515 302 1548C282 1584 232 1524 202 1556C178 1584 206 1616 228 1594C248 1566 172 1540 134 1574C116 1592 104 1600 92 1622`,class:'s',style:'stroke:var(--short)'},clamp);
+const tailL=tail.getTotalLength();
+const lead=el('path',{d:`M${cA[0]+22} ${cA[1]+26}L404 1548`,style:'stroke:var(--ink);stroke-width:3;stroke-dasharray:9 7'},clamp);
+const jaw=el('g',{transform:`translate(${cA}) rotate(${Math.atan2(cN[1],cN[0])*180/Math.PI})`},clamp);
+el('path',{d:'M8-22L46-34M8 22L46 34',style:'stroke:var(--ink);stroke-width:9;stroke-linecap:round'},jaw);
+el('rect',{x:-15,y:-31,width:30,height:62,rx:7,style:'fill:var(--ink);stroke:var(--bg);stroke-width:4'},jaw);
+const grip=el('path',{d:'M-15 0H15',style:'stroke:var(--short);stroke-width:8'},jaw);
+/* long side, still unused after the last main: hangs coiled outside the frame until its first cross */
+const sM=steps.find(s=>s.ph=='m'&&s.chip==10),sF=steps.find(s=>s.ph=='l'&&s.chip==LF),rest=el('g',{},gK),rH=H.L[botH(10)],rN=nrm('L',botH(10)),rA=add(rH,rN,40),rB=add(rH,rN,80);
+const rD=`M${rH}L${rA}C${rB} 172 1290 150 1268C130 1246 92 1262 96 1294C100 1326 146 1330 144 1300C142 1272 96 1300 102 1346C106 1376 124 1384 112 1412C106 1426 96 1432 86 1442`;
+const restP=el('path',{d:rD,class:'s',style:'stroke:var(--long)'},rest),restL=restP.getTotalLength(),restT=el('text',{x:85,y:1186,style:'paint-order:stroke;stroke:var(--bg);stroke-width:10;stroke-linejoin:round'},rest);
+/* the same string after its first cross: hangs on the right until the bottom knot is tied */
+const sN=steps.find(s=>s.ph=='l'&&s.chip==LF-1),rest2=el('g',{},gK),uH=H.R[crossH(LF)],uN=nrm('R',crossH(LF)),uA=add(uH,uN,40),uB=add(uH,uN,75);
+const rest2P=el('path',{d:`M${uH}L${uA}C${uB} 1214 1290 1212 1340C1210 1384 1176 1418 1194 1442C1214 1466 1250 1438 1232 1416C1210 1396 1184 1452 1238 1468C1266 1474 1298 1466 1322 1444`,class:'s',style:'stroke:var(--long)'},rest2),rest2L=rest2P.getTotalLength(),rest2T=el('text',{x:1400,y:1392,'text-anchor':'end',style:'paint-order:stroke;stroke:var(--bg);stroke-width:10;stroke-linejoin:round'},rest2);
+/* fixed clamp, seen from above: only the tips of five pairs of teeth show, closed on the string.
+   at: centre, deg: direction of the string, ys: where the teeth sit along it */
+const vise=(at,deg,ys,tx,ty,anchor)=>{const g=el('g',{transform:`translate(${at}) rotate(${deg})`},gK);
+  const combs=[-1,1].map(d=>{const c=el('g',{},g);for(const v of ys)el('rect',{x:v-10,y:d<0?-23:4,width:20,height:19,rx:5,style:'fill:var(--ink);stroke:var(--bg);stroke-width:4;paint-order:stroke'},c);return{d,c}});
+  const x=el('text',{x:tx,y:ty,'text-anchor':anchor,style:'paint-order:stroke;stroke:var(--bg);stroke-width:12;stroke-linejoin:round'},gK);
+  return{x,set(k,seen=1,label=1){g.style.visibility=x.style.visibility=k>0&&seen>0?'visible':'hidden';if(k<=0||seen<=0)return;g.style.opacity=Math.min(1,k*2)*seen;x.style.opacity=k*seen*label;
+    for(const{d,c}of combs)c.setAttribute('transform',`translate(0 ${d*22*(1-ease(Math.max(0,k*2-1)))})`)}}};
+/* on the left it holds main 10, on the right the first long-side cross with its teeth between the mains */
+const vA=H.L[topH(10)],vL=Math.hypot(rH[0]-vA[0],rH[1]-vA[1]),vU=[(rH[0]-vA[0])/vL,(rH[1]-vA[1])/vL],vP=[rH[0]-vU[0]*190,rH[1]-vU[1]*190];
+/* right side: the five gaps between mains that lie nearest the frame */
+const uX=[10,9,8,7,6,5].map(i=>{const a=H.R[topH(i)],b=H.R[botH(i)];return a[0]+(b[0]-a[0])*(uH[1]-a[1])/(b[1]-a[1])}),uT=[0,1,2,3,4].map(i=>(uX[i]+uX[i+1])/2-uH[0]);
+const vise1=vise(vP,Math.atan2(vU[1],vU[0])*180/Math.PI,[-62,-31,0,31,62],vP[0]+50,vP[1]+10,'start'),vise2=vise(uH,0,uT,uH[0]-116,uH[1]-52,'end');
+/* it holds the lowest cross on the left, teeth in the gaps between mains nearest the frame */
+const kH=HL[crossH(C)],kX=[10,9,8,7,6,5,4,3,2,1].map(i=>{const a=H.L[topH(i)],b=H.L[botH(i)];return a[0]+(b[0]-a[0])*(kH[1]-a[1])/(b[1]-a[1])}),kT=kX.slice(1).map((x,i)=>(kX[i]+x)/2-kH[0]).filter(v=>v>34).slice(0,5);
+const kY=(HL[crossH(C-1)][1]+HL[crossH(C-2)][1])/2,vise4=vise(kH,0,kT,0,kY,'start');vise4.x.setAttribute('dominant-baseline','central');
+const clampT=el('text',{x:398,y:1592},clamp),tailT=el('text',{x:85,y:1486,style:'paint-order:stroke;stroke:var(--bg);stroke-width:10;stroke-linejoin:round'},clamp);
+const s23=steps.find(s=>s.ph=='s'&&s.chip==C),sK=steps.find(s=>s.ph=='s'&&s.chip=='knot');gK.append(sK.k);/* knot on top of the clamp teeth */
+
+/* holes of the string being threaded: open ring = still to come, filled = threaded */
+const marks=[0,1,2,3].map(()=>{const g=el('g',{},gH);
+  return{g,h:el('circle',{style:'fill:none;stroke:var(--bg);stroke-width:15'},g),o:el('circle',{style:'fill:none;stroke:var(--next);stroke-width:8'},g),d:el('circle',{r:13,style:'fill:var(--next)'},g)}});
+/* where each segment ends, the number of that hole, and which way its tag sits: along the string, clear of the ring */
+const stops=s=>s.stops??=s.tracks.flatMap(tr=>tr.map(g=>{const p=g.p.getPointAtLength(g.len),d=p.x<CX?1:-1,hs=d>0?H.L:H.R;
+  let i=0;hs.forEach((h,j)=>{if(Math.hypot(h[0]-p.x,h[1]-p.y)<Math.hypot(hs[i][0]-p.x,hs[i][1]-p.y))i=j});
+  const v=i<N/2?1:-1;return{x:p.x,y:p.y,at:g.b,n:hole(i),dx:s.chip=='knot'?d:s.ph=='m'?(s.chip==1?-d*.36:0):d,dy:s.chip=='knot'||s.ph=='m'?v:0}}));
+const tags=marks.map(()=>{const g=el('g',{},gN);return{g,b:el('rect',{style:'stroke:var(--next)'},g),x:el('text',{'text-anchor':'middle','dominant-baseline':'central'},g)}});
+let tagF=44;
+
+/* tips, pull arrows, tension pill */
+const tips=[0,1].map(()=>el('path',{d:'M-16-15L20 0L-16 15Z',style:'fill:var(--ink)'},gT));
+const pulls=[0,1].map(()=>{const g=el('g',{},gT);el('path',{d:'M0 0H62',style:'stroke:var(--ink);stroke-width:8'},g);el('path',{d:'M58-18L92 0L58 18Z',style:'fill:var(--ink)'},g);return g});
+const pill=el('g',{},gT),pr=el('rect',{style:'fill:var(--ink)'},pill),pt=el('text',{'text-anchor':'middle','dominant-baseline':'central',style:'fill:var(--bg)'},pill);
+
+/* ---- words ---- */
+const W={zh:{title:'Pico 線譜穿線動畫',sub:`羽拍線譜，豎線 22 條、橫線 ${C} 條，兩結`+({76:'，最上方橫線在 A7',80:'，孔位同 Yonex AXNT'}[id]||''),holes:id+' 孔',num:'孔號從正中央往外數：A 從拍頭，B 從拍柄端，左右相同。',prev:'上一步',next:'下一步',play:'播放',pause:'暫停',again:'重播',base:'基準磅數',
+  m:'豎線',s:'短邊橫線',l:'長邊橫線',L:'長邊 8 拍長',R:'短邊 5 拍長',ks:'底結',kl:'頂結',clamp:'線夾暫留',spare:'短邊餘線',rest:'長邊餘線',vise:'座夾',dbl:`雙線孔：可穿兩條線，左右成對，共 ${dbl.length/2} 對`,mPlay:'動畫教學',mFull:'完整線譜',st:'起點',fl:'標籤是線的編號與穿線方向，拍框上是孔號',fd:'照清單的順序穿。橫線左右同孔號，箭頭是穿線方向。',why1:'加磅幅度，因人而異',why2:'依機器與手法調整，以維持拍框原形為準。',rnd:'換算磅數四捨五入到小數點後 1 位。',zo:'放大看孔號',zx:'關閉',nx1:'要穿的孔',nx2:'已穿過',step:(a,b)=>`步驟 ${a} / ${b}`,other:'English',
+  gm:'豎線，左右對稱，由中央往外編號',gs:'短邊橫線，由上往下編號',gl:`長邊橫線，由下往上穿，${LF} 做完先回底部打結`,
+  z:['橫線 1–5',`橫線 6–${C-5}`,`橫線 ${C-4}–${C}`],
+  note:K.nz},
+ en:{title:'Pico Stringing Pattern',sub:`Badminton racket, 22 mains, ${C} crosses, two knots`+({76:', top cross at A7',80:', Yonex AXNT layout'}[id]||''),holes:id+' holes',num:'Holes are counted outward from the centre: A from the head, B from the handle end, the same on both sides.',prev:'Back',next:'Next',play:'Play',pause:'Pause',again:'Replay',base:'Base tension',
+  m:'Mains',s:'Short-side crosses',l:'Long-side crosses',L:'Long side',R:'Short side',L2:'8 racket lengths',R2:'5 racket lengths',ks:'Bottom tie-off',kl:'Top tie-off',clamp:'Clamp',spare:'Short tail',rest:'Long tail',vise:'Fixed clamp',dbl:`Shared holes, in left and right pairs, ${dbl.length/2} pairs in all`,mPlay:'Animation',mFull:'Full pattern',st:'Start',fl:'Tag = string number and direction. Hole numbers are on the frame',fd:'Thread in the order listed. A cross uses the same hole number on both sides; the arrow is its direction.',why1:'The right amount varies',why2:'Adjust to your machine and technique so the frame keeps its original shape.',rnd:'Calculated tensions are rounded to one decimal place.',zo:'Enlarge',zx:'Close',nx1:'Hole to thread',nx2:'Threaded',step:(a,b)=>`Step ${a} of ${b}`,other:'中文',
+  gm:'Mains, mirrored, numbered from the centre out',gs:'Short-side crosses, numbered from the top',gl:`Long-side crosses, woven upward; bottom tie-off after ${LF}`,
+  z:['Crosses 1–5',`Crosses 6–${C-5}`,`Crosses ${C-4}–${C}`],
+  note:K.ne}};
+const lb=p=>p==null?`${base} lb`:`${base} lb + ${p}%`;
+const sum=p=>Math.round(base*(100+p)/10)/10+' lb';
+const say=s=>{const z=lang=='zh',c=s.chip;
+  if(s.ph=='m'){
+    if(c==1)return z?['豎線 1','從拍頭頂部中央起穿，左邊留長邊約 8 個拍長，右邊留短邊約 5 個拍長。兩條都由上往下。動畫為左右同步示意，實際請左右交替張緊。']:['Main 1','Start at the top centre. Leave about 8 racket lengths on the left (long side) and 5 on the right (short side). Both run down. Both sides are shown together; when stringing, tension left and right alternately.'];
+    if(c==11)return z?['豎線 11','從第 9 條底部跳過第 10 條，先穿最外側，由下往上。這條先不拉。']:['Main 11','From the bottom of main 9, skip main 10 and go up the outermost main first. Do not pull it yet.'];
+    if(c==10)return z?['豎線 10，與 11 同拉','繞回第 10 條往下，再把最外側兩條一起張緊。']:['Main 10, pulled with 11','Come back down main 10, then tension the two outermost mains together.'];
+    return z?[`豎線 ${c}`,`${s.down?'由上往下':'由下往上'}，穿好後張緊。${K.skip[c]||''}${c==9&&id=='72'?'接下來走法會改變，注意看。':''}`]:[`Main ${c}`,`Run ${s.down?'down':'up'}, then tension.${K.skipE[c]||''}${c==9&&id=='72'?' The path changes next.':''}`]}
+  if(c=='knot')return s.ph=='s'?(z?['短邊打結',`橫線 ${LF} 做完，回到底部。座夾先夾住最底那條橫線的靠框處，再取下線夾，把線穿進左側 B6 打結，結打好才放開座夾。`]:['Short-side tie-off','With cross '+LF+' done, hold the lowest cross near the frame with the fixed clamp, then take off the outer clamp. Tie the short side off at B6 on the left, then release the fixed clamp.'])
+    :(z?['長邊打結，完成',`繞到頂部${K.end=='L'?'左':'右'}側第 5 條豎線的線孔打結。`]:['Long-side tie-off, done',`Tie off at the top hole of the 5th main on the ${K.end=='L'?'left':'right'}.`]);
+  const dir=z?(s.ltr?'由左往右':'由右往左'):(s.ltr?'left to right':'right to left');
+  const ten=z?`以 ${lb(s.pc)} 張緊。`:`Tension at ${lb(s.pc)}.`;
+  const ex=z?{[C-1]:'短邊從倒數第 2 條開始，',[C-2]:'往上一格，',[C]:'再跳回最底一條，',[LF]:'換長邊，從短邊的上方接著穿，'}:{[C-1]:'The short side starts on the second cross from the bottom, ',[C-2]:'Go up one, ',[C]:'Then jump back to the lowest cross, ',[LF]:'Switch to the long side, just above the short-side crosses, '};
+  /* only when going up one cross at a time: C-2 follows C-1, every later long-side cross follows the one below it */
+  const jump=c==C-2||s.ph=='l'&&c<LF,a=jump?crossH(c+1):0,b=crossH(c),gap=jump&&Math.abs(a-b)==2?hole((a+b)/2):'';
+  if(gap)ex[c]=z?`跳過 ${gap}，穿 ${hole(b)}，`:`Skip ${gap} and thread ${hole(b)}, `;
+  const af=(z?{[C]:'在拍框外用線夾夾住暫留，多餘的線先留著，不打結。',[LF]:'右側座夾夾住後，才放開左側座夾，再回底部打結。',[LF-1]:'之後每條都一樣，另一側座夾夾住後，才放開原本的座夾，動畫省略。'}:{[C]:' Clamp it just outside the frame, leave the tail hanging and do not tie it yet.',[LF]:' Clamp it on the right, only then release the left clamp. Then go back to the bottom tie-off.',[LF-1]:' From here on, always clamp the new cross before releasing the previous clamp (not shown).'})[c]||'';
+  return z?[`橫線 ${c}`,`${ex[c]||''}${dir}。${ten}${af}`]:[`Cross ${c}`,`${ex[c]?ex[c]+dir:dir[0].toUpperCase()+dir.slice(1)}. ${ten}${af}`]};
+
+/* ---- order chips ---- */
+const colr={m:'#cfd6e6',s:'#c9a5ff',l:'#ff9a94'};
+$('groups').innerHTML=['m','s','l'].map(p=>`<div class="grp" style="--c:${colr[p]}"><h3 data-t="g${p}"></h3><div class="chips num">${steps.map((s,i)=>(s.grp||s.ph)==p?`<button data-i="${i}" style="--c:${colr[s.ph]}">${s.chip}</button>`:'').join('')}</div></div>`).join('');
+const chips=[...document.querySelectorAll('.chips button')];
+
+/* ---- render a moment ---- */
+let shown=-1;
+const setSeg=(g,p,on)=>{for(const e of[g.p,g.h]){if(!e)continue;e.style.visibility=p<=0?'hidden':'visible';
+  if(p<=0||p>=1)e.removeAttribute('stroke-dasharray');else e.setAttribute('stroke-dasharray',`${g.len*p} ${g.len*2}`)}
+  for(const e of[g.p,g.h])e?.classList.toggle('on',on)};
+const idx=()=>{const i=steps.findIndex(s=>t<=s.t1+1e-6);return i<0?steps.length-1:i};
+const ease=x=>x<.5?2*x*x:1-2*(1-x)**2;
+function render(){
+  const full=view=='full';if(full){t=T;playing=false}gG.style.display=gBand.style.display=full?'':'none';
+  const ci=idx(),c=steps[ci],end=t>=T-1e-6;
+  steps.forEach((s,i)=>{const q=i<ci?1:i>ci?0:thr(s);
+    const on=!!((i==ci||(c.both&&i==ci-1&&t>c.t0+c.draw))&&!end);
+    if(s.pt)s.pt.style.visibility=i<=ci?'visible':'hidden';
+    for(const tr of s.tracks)for(const g of tr)setSeg(g,(q-g.a)/(g.b-g.a),on);
+    if(s.k){const o=s!=sK||i!=ci?+(q>=1):Math.min(1,Math.max(0,(t-s.t0-s.draw-.15)/.4));s.k.style.visibility=o>0?'visible':'hidden';s.k.style.opacity=o}});
+  const q=thr(c);
+  tips.forEach((a,n)=>{const tr=c.tracks[n];if(!tr||q<=0||q>=1){a.style.visibility='hidden';return}
+    const g=tr.find(g=>q<=g.b)||tr[tr.length-1],l=g.len*(q-g.a)/(g.b-g.a),p=g.p.getPointAtLength(l),o=g.p.getPointAtLength(Math.max(0,l-6)),o2=l<6?g.p.getPointAtLength(l+6):null;
+    const an=o2?Math.atan2(o2.y-p.y,o2.x-p.x):Math.atan2(p.y-o.y,p.x-o.x);
+    a.style.visibility='visible';a.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${an*180/Math.PI})`)});
+  const st=stops(c),lock=ease(Math.min(1,Math.max(0,(t-c.t0)/.45)));
+  marks.forEach((m,n)=>{const p=st[n];if(!p||end){m.g.style.visibility='hidden';return}
+    const done=q>=p.at-1e-6;m.g.style.visibility='visible';m.g.style.opacity=.25+.75*lock;m.g.setAttribute('transform',`translate(${p.x} ${p.y})`);
+    for(const e of[m.h,m.o])e.setAttribute('r',done?20:22+34*(1-lock));m.o.style.strokeWidth=done?4:8;m.d.style.opacity=done?1:0});
+  tags.forEach((m,n)=>{const p=st[n];if(!p||end){m.g.style.visibility='hidden';return}
+    const done=q>=p.at-1e-6,f=tagF,w=f*(p.n.length*.56+.55),h=f*1.16;m.g.style.visibility='visible';m.g.style.opacity=lock;
+    if(m.x.textContent!=p.n)m.x.textContent=p.n;m.x.setAttribute('font-size',f);
+    for(const[a,b]of[['x',-w/2],['y',-h/2],['width',w],['height',h],['rx',h*.26]])m.b.setAttribute(a,b);
+    m.b.style.fill=done?'var(--next)':'var(--bg)';m.b.style.strokeWidth=5;m.x.style.fill=done?'var(--on)':'var(--next)';
+    if(c==sK){m.g.setAttribute('transform',`translate(${p.x} ${kY})`);vise4.x.setAttribute('x',p.x+w/2+16);return}const up=c==sF&&n==1||c==sN&&n==0;m.g.setAttribute('transform',`translate(${p.x+p.dx*(p.dx%1?w:up?w/2-8:w/2+32)} ${p.y+(up?-h/2-32:p.dy*(h/2+32))})`)});
+  const cl=x=>ease(Math.min(1,Math.max(0,x))),t23=s23.t0+s23.draw+1.1,tIn=(t-t23)/.6,held=t>=t23&&t<sK.t0+sK.lead;clamp.style.visibility=held?'visible':'hidden';
+  tail.setAttribute('stroke-dasharray',`${c==s23?(tailL+9)*cl(tIn):c==sK?(tailL+9)*(1-cl((t-sK.t0-1.75)/.7)):tailL+9} ${tailL*2}`);tailT.style.opacity=c==sK?1-cl((t-sK.t0-1.75)/.4):cl(tIn);
+  if(held){const i=c==s23?cl((t-t23-.45)/.45):1,o=c==sK?cl((t-sK.t0-1)/.7):0,off=70*(1-i)+80*o,z=1+.4*(1-i)+.25*o;
+    jaw.setAttribute('transform',`translate(${add(cA,cN,off)}) rotate(${Math.atan2(cN[1],cN[0])*180/Math.PI}) scale(${z})`);jaw.style.opacity=i*(1-o);
+    lead.style.opacity=clampT.style.opacity=cl(i*2-1)*(1-o);grip.style.opacity=o>0?0:cl(i*3-2)}
+  const rt=(t-sM.t0-sM.draw-.8)/.6,out=rt>0&&t<sF.t0+sF.lead;rest.style.visibility=out?'visible':'hidden';
+  if(out){const k=c==sF?1-take(c):Math.min(1,rt);restP.setAttribute('stroke-dasharray',`${restL*k} ${restL*2}`);restT.style.opacity=c==sF?1-take(c):Math.min(1,rt)}
+  /* how far a clamp has closed (a) and how far it has opened again (b), each starting d seconds after the tension is reached */
+  const u1=x=>Math.min(1,Math.max(0,x)),aft=(s,d,n=.6)=>u1((t-s.t0-s.draw-d)/n);
+  vise1.set(Math.min(aft(sM,.8),1-aft(sF,1.7,.7)));
+  const rt2=(t-sF.t0-sF.draw-.8)/.6,out2=rt2>0&&t<sN.t0+sN.lead;rest2.style.visibility=out2?'visible':'hidden';
+  if(out2){const k=c==sN?1-take(c):Math.min(1,rt2);rest2P.setAttribute('stroke-dasharray',`${rest2L*k} ${rest2L*2}`);rest2T.style.opacity=k}
+  vise4.set(c==sK?Math.min(u1((t-sK.t0-.2)/.6),1-aft(sK,1.2,.7)):0);
+  /* opens once the next cross is tight; the later hand-overs are not drawn */
+  vise2.set(Math.min(aft(sF,.8),1-aft(sN,.6,.7)),1,1-u1((t-sK.t0)/.25));
+  const pq=c.ex&&c.pull?(t-c.t0-c.draw)/c.pull:-1,pullOn=pq>0&&!end;
+  pulls.forEach((g,n)=>{const e=c.ex&&c.ex[n];if(!pullOn||!e||held&&c==s23||out&&c==sM||out2&&c==sF){g.style.visibility='hidden';return}
+    const p=H[e[0]][e[1]],v=nrm(e[0],e[1]),d=30+30*Math.min(1,pq*2);
+    g.style.visibility='visible';g.setAttribute('transform',`translate(${p[0]+v[0]*d} ${p[1]+v[1]*d}) rotate(${Math.atan2(v[1],v[0])*180/Math.PI})`)});
+  pill.style.visibility=pullOn?'visible':'hidden';
+  if(pullOn){pt.textContent=lb(c.ph=='m'?null:c.pc);const g=+pt.getAttribute('font-size'),w=pt.getComputedTextLength()+g*.9;pr.setAttribute('x',-w/2);pr.setAttribute('width',w);pill.setAttribute('transform',`translate(${CX} ${c.row})`)}
+  zs.forEach(z=>{const a=c.ph!='m'&&c.chip!='knot'&&c.pc==z.p;z.g.style.opacity=a||full?1:.5;z.g.firstChild.style.stroke=a?'var(--ink)':'var(--mut)'});
+  $('seek').value=t;
+  if(ci!=shown){shown=ci;words()}
+  $('play').textContent=W[lang][playing?'pause':end?'again':'play'];
+}
+function words(){const w=W[lang],c=steps[shown<0?0:shown],[n,d]=say(c);
+  $('name').textContent=n;$('desc').textContent=c.pc!=null&&c.ph!='m'?(lang=='zh'?d.replace(lb(c.pc)+' ',`${lb(c.pc)}（${sum(c.pc)}）`):d.replace(lb(c.pc),`${lb(c.pc)} (${sum(c.pc)})`)):d;$('phase').textContent=w[c.ph];$('stepno').textContent=w.step(steps.indexOf(c)+1,steps.length);$('phase').style.background=colr[c.ph];
+  chips.forEach((b,i)=>{const s=steps[b.dataset.i],j=+b.dataset.i;b.className=j==shown?'cur':j<shown?'done':'';b.textContent=s.chip=='knot'?w['k'+s.ph]:s.chip;b.setAttribute('aria-label',say(s)[0])});
+  $('base').textContent=lb();
+  if(view=='full'){$('name').textContent=w.holes;$('desc').textContent=w.fd;$('stepno').textContent=w.mFull;
+    zs.forEach(z=>z.x.textContent=`+${z.p}%`);
+    for(const e of gz)e.textContent={ks:`${w.ks} B6`,kl:`${w.kl} A5`,st:w.st}[e.dataset.g];
+    const cell=s=>{const p=stops(s).map(q=>q.n);return s.chip=='knot'?`${lang=='zh'?(s.ph=='s'||K.end=='L'?'左':'右'):(s.ph=='s'||K.end=='L'?'L':'R')} ${p[0]}`:s.ph=='m'?`${p[0]}→${p[1]}`:`${p[0]} ${s.ltr?'→':'←'}`};
+    $('list').innerHTML=['m','s','l'].map(p=>`<div><h3>${w['g'+p]}</h3><ol>${steps.filter(s=>(s.grp||s.ph)==p).map(s=>`<li style="--c:${colr[s.ph]}"><b>${s.chip!='knot'?s.chip:lang=='zh'?w['k'+s.ph]:'Tie-off'}</b>${cell(s)}</li>`).join('')}</ol></div>`).join('')}
+  $('zones').innerHTML=w.z.map((x,i)=>`<div${c.ph!='m'&&c.chip!='knot'&&c.pc==[0,5,10][i]&&view!='full'?' class="now"':''}>${x}<span>${lb([0,5,10][i])}</span><b>${sum([0,5,10][i])}</b></div>`).join('')}
+function setLang(l){lang=l;document.documentElement.lang=l=='zh'?'zh-Hant':'en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=W[l][e.dataset.t]);
+  $('lang').textContent=W[l].other;lab.forEach((e,i)=>{const k='LR'[i],b=W[l][k+2],x=i?1270:85;if(b)e.innerHTML=`<tspan x=${x} y=254>${W[l][k]}</tspan><tspan x=${x} y=300 font-size=".72em">${b}</tspan>`;else e.textContent=W[l][k]});clampT.textContent=W[l].clamp;holes.innerHTML=W[l].holes+(TAG[id]?`<tspan x=1395 y=1496 font-size=50>${TAG[id]}</tspan>`:'');tailT.textContent=W[l].spare;vise1.x.textContent=vise2.x.textContent=vise4.x.textContent=W[l].vise;for(const[e,x,y]of[[restT,85,1140],[rest2T,1400,1392]])e.innerHTML=(l=='zh'?['長邊','餘線']:['Long','tail']).map((w,i)=>`<tspan x=${x} ${i?'dy=1.1em':'y='+y}>${w}</tspan>`).join('');for(const b of $('types').children)b.innerHTML=b.dataset.h+(l=='zh'?' 孔':' holes')+(TAG[b.dataset.h]?` <small>${TAG[b.dataset.h]}</small>`:'');words();render()}
+function fit(){const k=1330/Math.min(svg.clientWidth,svg.clientHeight*1330/1430)||2,f=Math.max(32,14*k);
+  zs.forEach(z=>z.x.setAttribute('font-size',f));[...lab,clampT,tailT,restT,rest2T,vise1.x,vise2.x,vise4.x,...gz].forEach(x=>x.setAttribute('font-size',f));
+  tagF=Math.max(48,13*k);const g=Math.max(40,16*k);pt.setAttribute('font-size',g);for(const[a,b]of[['y',-g*.7],['height',g*1.4],['rx',g*.35]])pr.setAttribute(a,b)}
+const ro=new ResizeObserver(fit);ro.observe(svg);
+
+/* ---- controls ---- */
+const jump=i=>{t=calm?steps[i].t1:steps[i].t0+.001;stopAt=steps[i].t1;playing=!calm;render()};
+$('play').onclick=()=>{if(playing)playing=false;else{if(t>=T-1e-6)t=0;stopAt=null;playing=true}render()};
+$('next').onclick=()=>{const n=t<=1e-6?0:idx()+1;if(n<steps.length)jump(n);else{t=T;stopAt=null;playing=false;render()}};
+$('prev').onclick=()=>{const i=idx();playing=false;t=i?steps[i-1].t1:0;render()};
+$('seek').oninput=e=>{playing=false;t=+e.target.value;render()};
+$('speed').onclick=()=>{speed={.5:1,1:2,2:4,4:.5}[speed];$('speed').textContent=speed+'×'};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i)};
+$('lang').onclick=()=>setLang(lang=='zh'?'en':'zh');
+const setB=d=>{base=Math.min(40,Math.max(15,base+d));words();render()};
+$('minus').onclick=()=>setB(-.5);$('plus').onclick=()=>setB(.5);
+document.onkeydown=(e=>{if(view=='full'||e.target.closest('input,button,a'))return;const b={' ':'play',ArrowRight:'next',ArrowLeft:'prev'}[e.key];if(b){e.preventDefault();$(b).click()}});
+
+let last=0,active=true;
+function tick(n){if(!active)return;const dt=Math.min(.1,(n-last)/1000);last=n;
+  if(playing){t+=dt*speed;if(stopAt!=null&&t>=stopAt){t=stopAt;stopAt=null;playing=false}if(t>=T){t=T;playing=false}render()}
+  requestAnimationFrame(tick)}
+const show=()=>{document.documentElement.dataset.view=view;for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m==view)};show();
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m||m==view)return;view=m;if(m=='full'){kept=t;was=playing}else{t=kept;playing=was}show();shown=-1;fit();render();link()};
+dispose=()=>{active=false;ro.disconnect()};
+fit();setLang(lang);requestAnimationFrame(n=>{last=n;tick(n)});
+}
+
+$('types').onclick=e=>{const h=e.target.closest('button')?.dataset.h;if(!h||h==cur)return;t=kept=0;stopAt=null;playing=!calm;setup(h);link()};
+const link=()=>{try{history.replaceState(null,'','#'+cur+(view=='full'?'-full':''))}catch{}};
+/* ---- full pattern, enlarged: the chart itself moves into a full-window dialog; drag to look around, pinch or +/- to zoom ---- */
+const zd=$('zoom'),zb=$('zbox'),home=document.createComment('chart');let zw=0;
+const zfit=()=>Math.min(zb.clientWidth-28,(zb.clientHeight-56)*1330/1430),zmax=()=>Math.max(2600,zfit()*2);
+const zset=(w,cx=zb.clientWidth/2,cy=zb.clientHeight/2)=>{w=Math.min(zmax(),Math.max(zfit(),w));const b=zb.getBoundingClientRect(),a=svg.getBoundingClientRect(),x=(b.left+cx-a.left)/a.width,y=(b.top+cy-a.top)/a.height;
+  zw=w;zb.style.setProperty('--w',w+'px');const n=svg.getBoundingClientRect();zb.scrollLeft+=n.left+x*n.width-b.left-cx;zb.scrollTop+=n.top+y*n.height-b.top-cy;
+  $('zin').disabled=w>=zmax()-1;$('zout').disabled=w<=zfit()+1};
+const zopen=e=>{if(view!='full'||zd.open)return;const a=svg.getBoundingClientRect(),px=e?(e.clientX-a.left)/a.width:.5,py=e?(e.clientY-a.top)/a.height:0;
+  svg.before(home);home.parentNode.style.minHeight=home.parentNode.offsetHeight+'px';zb.append(svg);$('zname').textContent=document.querySelector('#types [aria-pressed=true]').textContent;$('zin').ariaLabel=lang=='zh'?'放大':'Zoom in';$('zout').ariaLabel=lang=='zh'?'縮小':'Zoom out';
+  document.documentElement.style.overflow='hidden';zd.showModal();
+  /* open with hole numbers at least 15 px tall; a big window that already shows them starts with the whole chart */
+  const f=zfit();zb.style.setProperty('--w',f+'px');zset(f/1330>=.52?f:Math.max(f,950));
+  const n=svg.getBoundingClientRect(),b=zb.getBoundingClientRect();zb.scrollLeft+=n.left+px*n.width-b.left-b.width/2;zb.scrollTop+=e?n.top+py*n.height-b.top-b.height/2:-1e5;zb.focus({preventScroll:true})};
+$('zopen').onclick=()=>zopen();$('zx').onclick=()=>zd.close();$('zin').onclick=()=>zset(zw*1.3);$('zout').onclick=()=>zset(zw/1.3);
+svg.onclick=e=>zopen(e);
+zd.onclose=()=>{home.parentNode.style.minHeight='';home.replaceWith(svg);document.documentElement.style.overflow='';$('zopen').focus({preventScroll:true})};
+zb.onpointerdown=e=>{if(e.pointerType!='mouse'||e.button)return;let x=e.clientX,y=e.clientY;zb.setPointerCapture(e.pointerId);zb.style.cursor='grabbing';
+  zb.onpointermove=m=>{zb.scrollLeft-=m.clientX-x;zb.scrollTop-=m.clientY-y;x=m.clientX;y=m.clientY};zb.onpointerup=zb.onpointercancel=()=>{zb.onpointermove=null;zb.style.cursor=''}};
+let pin=null;const two=e=>{const[a,b]=e.touches,r=zb.getBoundingClientRect();return{d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top}};
+zb.addEventListener('touchstart',e=>{if(e.touches.length==2){pin={...two(e),w:zw};e.preventDefault()}},{passive:false});
+zb.addEventListener('touchmove',e=>{if(pin&&e.touches.length==2){e.preventDefault();const n=two(e);zb.scrollLeft-=n.x-pin.x;zb.scrollTop-=n.y-pin.y;zset(pin.w*n.d/pin.d,n.x,n.y);pin.x=n.x;pin.y=n.y}},{passive:false});
+zb.addEventListener('touchend',e=>{if(e.touches.length<2)pin=null});
+zb.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const b=zb.getBoundingClientRect();zset(zw*Math.exp(-e.deltaY*.006),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+addEventListener('resize',()=>{if(zd.open)zset(zw)});
+const h=location.hash.slice(1).split('-');
+if(CFG[h[0]])cur=h[0];
+if(h[1]=='full')view='full';
+setup(cur);
+}
+</script>
+</body>
+</html>
