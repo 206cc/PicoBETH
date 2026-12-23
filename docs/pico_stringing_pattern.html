@@ -223,7 +223,7 @@ const steps=[];
   steps.push({ph:'m',chip:11,tracks:['L','R'].map(s=>[loop(s,botH(9),s,botH(11),185,'main'),mainS(s,11,false)]),draw:2.2,pull:0});
   steps.push({ph:'m',chip:10,tracks:['L','R'].map(s=>[loop(s,topH(11),s,topH(10),105,'main'),mainS(s,10,true)]),ex:['L','R'].map(s=>[s,botH(10)]),both:true,pc:0,row:900,draw:1.8,pull:2});
   const sh=[[C-1,false,['R',botH(10)],K.bulge[0]],[C-2,true,['L',crossH(C-1)],K.bulge[1]],[C,false,['R',crossH(C-2)],K.bulge[2]]];
-  for(const[k,ltr,f,b]of sh){const s=f[0];steps.push({ph:'s',chip:k,ltr,from:f[1],tracks:[[loop(s,f[1],s,crossH(k),b,'short'),crossS(k,ltr,'short')]],ex:[[ltr?'R':'L',crossH(k)]],pc:10,row:HL[crossH(k)][1],draw:2,pull:k==C?2.4:1.2})}
+  for(const[k,ltr,f,b]of sh){const s=f[0];steps.push({ph:'s',chip:k,ltr,from:f[1],tracks:[[loop(s,f[1],s,crossH(k),b,'short'),crossS(k,ltr,'short')]],ex:[[ltr?'R':'L',crossH(k)]],pc:10,row:HL[crossH(k)][1],draw:2,pull:k==C?2.4:k==C-1?2:1.7})}
   for(let k=LF;k>=1;k--){const ltr=(LF-k)%2==0,from=k==LF?botH(10):crossH(k+1),s=ltr?'L':'R';
     steps.push({ph:'l',chip:k,ltr,from,tracks:[[loop(s,from,s,crossH(k),K.wide.includes(k)?155:k==LF?K.bulge[3]:95,'long'),crossS(k,ltr,'long')]],ex:[[ltr?'R':'L',crossH(k)]],pc:pct(k),row:HL[crossH(k)][1],draw:k==LF?3:k>C-6?1.6:1,pull:k==LF?2.7:k==LF-1?1.6:k>C-6?.9:.5});
     if(k==LF)steps.push({ph:'s',grp:'l',chip:'knot',tracks:[[loop('L',crossH(C),'L',botH(6),125,'short')]],knot:HL[botH(6)],draw:1.4,pull:2.3});}
@@ -304,6 +304,8 @@ const vise1=vise(vP,Math.atan2(vU[1],vU[0])*180/Math.PI,[-62,-31,0,31,62],vP[0]+
 /* it holds the lowest cross on the left, teeth in the gaps between mains nearest the frame */
 const kH=HL[crossH(C)],kX=[10,9,8,7,6,5,4,3,2,1].map(i=>{const a=H.L[topH(i)],b=H.L[botH(i)];return a[0]+(b[0]-a[0])*(kH[1]-a[1])/(b[1]-a[1])}),kT=kX.slice(1).map((x,i)=>(kX[i]+x)/2-kH[0]).filter(v=>v>34).slice(0,5);
 const kY=(HL[crossH(C-1)][1]+HL[crossH(C-2)][1])/2,vise4=vise(kH,0,kT,0,kY,'start');vise4.x.setAttribute('dominant-baseline','central');
+const sA=steps.find(s=>s.ph=='s'&&s.chip==C-1),sB=steps.find(s=>s.ph=='s'&&s.chip==C-2);
+const mD=H.L[topH(1)][0]-H.L[topH(2)][0],vise5=vise([CX,HL[crossH(C-1)][1]],0,[-2,-1,0,1,2].map(i=>i*mD),CX,HL[crossH(C-1)][1]+62,'middle');vise5.x.setAttribute('dominant-baseline','central');
 const clampT=el('text',{x:398,y:1592},clamp),tailT=el('text',{x:85,y:1486,style:'paint-order:stroke;stroke:var(--bg);stroke-width:10;stroke-linejoin:round'},clamp);
 const s23=steps.find(s=>s.ph=='s'&&s.chip==C),sK=steps.find(s=>s.ph=='s'&&s.chip=='knot');gK.append(sK.k);/* knot on top of the clamp teeth */
 
@@ -349,7 +351,7 @@ const say=s=>{const z=lang=='zh',c=s.chip;
   /* only when going up one cross at a time: C-2 follows C-1, every later long-side cross follows the one below it */
   const jump=c==C-2||s.ph=='l'&&c<LF,a=jump?crossH(c+1):0,b=crossH(c),gap=jump&&Math.abs(a-b)==2?hole((a+b)/2):'';
   if(gap)ex[c]=z?`跳過 ${gap}，穿 ${hole(b)}，`:`Skip ${gap} and thread ${hole(b)}, `;
-  const af=(z?{[C]:'在拍框外用線夾夾住暫留，多餘的線先留著，不打結。',[LF]:'右側座夾夾住後，才放開左側座夾，再回底部打結。',[LF-1]:'之後每條都一樣，另一側座夾夾住後，才放開原本的座夾，動畫省略。'}:{[C]:' Clamp it just outside the frame, leave the tail hanging and do not tie it yet.',[LF]:' Clamp it on the right, only then release the left clamp. Then go back to the bottom tie-off.',[LF-1]:' From here on, always clamp the new cross before releasing the previous clamp (not shown).'})[c]||'';
+  const af=(z?{[C-1]:'左側座夾還夾著豎線 10，所以用右側座夾夾在橫線中間。',[C-2]:'張緊後，放開中間的座夾。',[C]:'在拍框外用線夾夾住暫留，多餘的線先留著，不打結。',[LF]:'右側座夾夾住後，才放開左側座夾，再回底部打結。',[LF-1]:'之後每條都一樣，另一側座夾夾住後，才放開原本的座夾，動畫省略。'}:{[C-1]:' The left fixed clamp is still on main 10, so hold this cross in the middle with the right one.',[C-2]:' Once it is tight, release the clamp in the middle.',[C]:' Clamp it just outside the frame, leave the tail hanging and do not tie it yet.',[LF]:' Clamp it on the right, only then release the left clamp. Then go back to the bottom tie-off.',[LF-1]:' From here on, always clamp the new cross before releasing the previous clamp (not shown).'})[c]||'';
   return z?[`橫線 ${c}`,`${ex[c]||''}${dir}。${ten}${af}`]:[`Cross ${c}`,`${ex[c]?ex[c]+dir:dir[0].toUpperCase()+dir.slice(1)}. ${ten}${af}`]};
 
 /* ---- order chips ---- */
@@ -399,6 +401,7 @@ function render(){
   vise1.set(Math.min(aft(sM,.8),1-aft(sF,1.7,.7)));
   const rt2=(t-sF.t0-sF.draw-.8)/.6,out2=rt2>0&&t<sN.t0+sN.lead;rest2.style.visibility=out2?'visible':'hidden';
   if(out2){const k=c==sN?1-take(c):Math.min(1,rt2);rest2P.setAttribute('stroke-dasharray',`${rest2L*k} ${rest2L*2}`);rest2T.style.opacity=k}
+  vise5.set(Math.min(aft(sA,.8),1-aft(sB,.7,.7)));pill.style.opacity=c==sA?1-aft(sA,.55,.25):1;
   vise4.set(c==sK?Math.min(u1((t-sK.t0-.2)/.6),1-aft(sK,1.2,.7)):0);
   /* opens once the next cross is tight; the later hand-overs are not drawn */
   vise2.set(Math.min(aft(sF,.8),1-aft(sN,.6,.7)),1,1-u1((t-sK.t0)/.25));
@@ -407,7 +410,7 @@ function render(){
     const p=H[e[0]][e[1]],v=nrm(e[0],e[1]),d=30+30*Math.min(1,pq*2);
     g.style.visibility='visible';g.setAttribute('transform',`translate(${p[0]+v[0]*d} ${p[1]+v[1]*d}) rotate(${Math.atan2(v[1],v[0])*180/Math.PI})`)});
   pill.style.visibility=pullOn?'visible':'hidden';
-  if(pullOn){pt.textContent=lb(c.ph=='m'?null:c.pc);const g=+pt.getAttribute('font-size'),w=pt.getComputedTextLength()+g*.9;pr.setAttribute('x',-w/2);pr.setAttribute('width',w);pill.setAttribute('transform',`translate(${CX} ${c.row})`)}
+  if(pullOn){pt.textContent=lb(c.ph=='m'?null:c.pc);const g=+pt.getAttribute('font-size'),w=pt.getComputedTextLength()+g*.9;pr.setAttribute('x',-w/2);pr.setAttribute('width',w);pill.setAttribute('transform',`translate(${CX} ${c.row-(c==sB?+pr.getAttribute('height')/2+12:0)})`)}
   zs.forEach(z=>{const a=c.ph!='m'&&c.chip!='knot'&&c.pc==z.p;z.g.style.opacity=a||full?1:.5;z.g.firstChild.style.stroke=a?'var(--ink)':'var(--mut)'});
   $('seek').value=t;
   if(ci!=shown){shown=ci;words()}
@@ -424,9 +427,9 @@ function words(){const w=W[lang],c=steps[shown<0?0:shown],[n,d]=say(c);
     $('list').innerHTML=['m','s','l'].map(p=>`<div><h3>${w['g'+p]}</h3><ol>${steps.filter(s=>(s.grp||s.ph)==p).map(s=>`<li style="--c:${colr[s.ph]}"><b>${s.chip!='knot'?s.chip:lang=='zh'?w['k'+s.ph]:'Tie-off'}</b>${cell(s)}</li>`).join('')}</ol></div>`).join('')}
   $('zones').innerHTML=w.z.map((x,i)=>`<div${c.ph!='m'&&c.chip!='knot'&&c.pc==[0,5,10][i]&&view!='full'?' class="now"':''}>${x}<span>${lb([0,5,10][i])}</span><b>${sum([0,5,10][i])}</b></div>`).join('')}
 function setLang(l){lang=l;document.documentElement.lang=l=='zh'?'zh-Hant':'en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=W[l][e.dataset.t]);
-  $('lang').textContent=W[l].other;lab.forEach((e,i)=>{const k='LR'[i],b=W[l][k+2],x=i?1270:85;if(b)e.innerHTML=`<tspan x=${x} y=254>${W[l][k]}</tspan><tspan x=${x} y=300 font-size=".72em">${b}</tspan>`;else e.textContent=W[l][k]});clampT.textContent=W[l].clamp;holes.innerHTML=W[l].holes+(TAG[id]?`<tspan x=1395 y=1496 font-size=50>${TAG[id]}</tspan>`:'');tailT.textContent=W[l].spare;vise1.x.textContent=vise2.x.textContent=vise4.x.textContent=W[l].vise;for(const[e,x,y]of[[restT,85,1140],[rest2T,1400,1392]])e.innerHTML=(l=='zh'?['長邊','餘線']:['Long','tail']).map((w,i)=>`<tspan x=${x} ${i?'dy=1.1em':'y='+y}>${w}</tspan>`).join('');for(const b of $('types').children)b.innerHTML=b.dataset.h+(l=='zh'?' 孔':' holes')+(TAG[b.dataset.h]?` <small>${TAG[b.dataset.h]}</small>`:'');words();render()}
+  $('lang').textContent=W[l].other;lab.forEach((e,i)=>{const k='LR'[i],b=W[l][k+2],x=i?1270:85;if(b)e.innerHTML=`<tspan x=${x} y=254>${W[l][k]}</tspan><tspan x=${x} y=300 font-size=".72em">${b}</tspan>`;else e.textContent=W[l][k]});clampT.textContent=W[l].clamp;holes.innerHTML=W[l].holes+(TAG[id]?`<tspan x=1395 y=1496 font-size=50>${TAG[id]}</tspan>`:'');tailT.textContent=W[l].spare;vise1.x.textContent=vise2.x.textContent=vise4.x.textContent=vise5.x.textContent=W[l].vise;for(const[e,x,y]of[[restT,85,1140],[rest2T,1400,1392]])e.innerHTML=(l=='zh'?['長邊','餘線']:['Long','tail']).map((w,i)=>`<tspan x=${x} ${i?'dy=1.1em':'y='+y}>${w}</tspan>`).join('');for(const b of $('types').children)b.innerHTML=b.dataset.h+(l=='zh'?' 孔':' holes')+(TAG[b.dataset.h]?` <small>${TAG[b.dataset.h]}</small>`:'');words();render()}
 function fit(){const k=1330/Math.min(svg.clientWidth,svg.clientHeight*1330/1430)||2,f=Math.max(32,14*k);
-  zs.forEach(z=>z.x.setAttribute('font-size',f));[...lab,clampT,tailT,restT,rest2T,vise1.x,vise2.x,vise4.x,...gz].forEach(x=>x.setAttribute('font-size',f));
+  zs.forEach(z=>z.x.setAttribute('font-size',f));[...lab,clampT,tailT,restT,rest2T,vise1.x,vise2.x,vise4.x,vise5.x,...gz].forEach(x=>x.setAttribute('font-size',f));
   tagF=Math.max(48,13*k);const g=Math.max(40,16*k);pt.setAttribute('font-size',g);for(const[a,b]of[['y',-g*.7],['height',g*1.4],['rx',g*.35]])pr.setAttribute(a,b)}
 const ro=new ResizeObserver(fit);ro.observe(svg);
 
@@ -435,7 +438,7 @@ const jump=i=>{t=calm?steps[i].t1:steps[i].t0+.001;stopAt=steps[i].t1;playing=!c
 $('play').onclick=()=>{if(playing)playing=false;else{if(t>=T-1e-6)t=0;stopAt=null;playing=true}render()};
 $('next').onclick=()=>{const n=t<=1e-6?0:idx()+1;if(n<steps.length)jump(n);else{t=T;stopAt=null;playing=false;render()}};
 $('prev').onclick=()=>{const i=idx();playing=false;t=i?steps[i-1].t1:0;render()};
-$('seek').oninput=e=>{playing=false;t=+e.target.value;render()};
+$('seek').oninput=e=>{playing=false;t=+e.target.value;if(t>T-.002)t=T;render()};
 $('speed').onclick=()=>{speed={.5:1,1:2,2:4,4:.5}[speed];$('speed').textContent=speed+'×'};
 $('groups').onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i)};
 $('lang').onclick=()=>setLang(lang=='zh'?'en':'zh');
