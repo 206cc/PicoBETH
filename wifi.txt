@@ -1,2 +1,0 @@
-ssid=picobeth
-password=picobeth

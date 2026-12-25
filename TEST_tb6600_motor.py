@@ -32,7 +32,7 @@
 # TB6600 SW1  SW2  SW3  SW4  SW5  SW6 
 #        ON   OFF  OFF  OFF  OFF  OFF
 #
-# Test Results: The 57 stepper motor will rotate one full turn clockwise and then one full turn counterclockwise
+# Test Results: The 57 stepper motor will rotate two full turns clockwise and then two full turns counterclockwise
 
 # 此為單獨測試TB6600步進馬達控制器及57步進馬達是否正常的程式
 # 接線方式
@@ -51,7 +51,7 @@
 # TB6600 SW1  SW2  SW3  SW4  SW5  SW6 
 #        ON   OFF  OFF  OFF  OFF  OFF
 #
-# 測試結果: 57步進馬達會正轉一圈後再逆轉一圈
+# 測試結果: 57步進馬達會正轉兩圈後再逆轉兩圈
 
 import time
 import machine

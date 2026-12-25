@@ -18,6 +18,7 @@
 # This program is a standalone test for HX711 RATE and drift during stillness, outputting results once every 10 seconds by default.
 # Wiring
 # HX711 VCC           <-> Raspberry Pi Pico 5V
+# HX711 VDD           <-> Raspberry Pi Pico 3.3V (boards with a separate VDD pin, such as SparkFun)
 # HX711 DT/DO/RX/DAT  <-> Raspberry Pi Pico GPIO 26
 # HX711 SCK/CK/TX/CLK <-> Raspberry Pi Pico GPIO 27
 # HX711 GND           <-> Raspberry Pi Pico GND
@@ -29,13 +30,14 @@
 #               Drift during stillness approximately 0.5 grams, more than 1 gram is considered unqualified
 #
 # Several factors can significantly affect DRIFT (zero-point drift), including:
-# 1. A high-quality HX711 amplifier — I recommend using the original SparkFun version for its reliable and consistent performance.
+# 1. A high-quality HX711 amplifier — only the original SparkFun version is recommended. This is the most important part of the project.
 # 2. A stable load cell — This project strongly recommends the NJ5-manufactured YZC-133, which offers superior stability compared to generic versions.
 # 3. A low-ripple power supply — Providing the HX711 with a clean and stable power source is essential for minimizing drift.
 
 # 此為單獨測試HX711 RATE及靜止時張力飄移的測試程式，預設10秒輸出一次結果
 # 接線方式
 # HX711 VCC           <-> Raspberry PICO 5V
+# HX711 VDD           <-> Raspberry PICO 3.3V (有獨立 VDD 腳位的板子，例如 SparkFun)
 # HX711 DT/DO/RX/DAT  <-> Raspberry PICO GPIO 26
 # HX711 SCK/CK/TX/CLK <-> Raspberry PICO GPIO 27
 # HX711 GND           <-> Raspberry PICO GND
@@ -43,17 +45,15 @@
 # HX711 E-/BLK        <-> NJ5(YZC-133) 20KG BLACK(黑線)
 # HX711 A+/GRN        <-> NJ5(YZC-133) 20KG GREEN(綠線)
 # HX711 A-/WHT        <-> NJ5(YZC-133) 20KG WHITE(白線)
-# 測試結果: REAT(採樣頻率)75Hz以上
-#          Difrt(飄移)靜止時約0.5公克，超過1公克為不合格
+# 測試結果: RATE(採樣頻率)75Hz以上
+#          Drift(飄移)靜止時約0.5公克，超過1公克為不合格
 #
 # 影響 DRIFT（零點飄移）的因素有很多，主要包括：
-# 1. 高品質的 HX711 放大器 — 建議使用 SparkFun 出廠的原廠版本，品質穩定可靠。
+# 1. 高品質的 HX711 放大器 — 只推薦使用 SparkFun 原廠版本，這是本專案最重要的部分，不建議使用其它的。
 # 2. 穩定的 Load Cell — 本專案強烈建議選用由 NJ5 製造的 YZC-133，穩定性明顯優於其他通用版本。
 # 3. 低 Ripple 的電源 — 為 HX711 提供乾淨穩定的電源是降低飄移的關鍵。
 
-import time, machine
-from machine import I2C, Pin
-
+import sys, time, machine
 from machine import Pin
 from src.hx711 import *
 
